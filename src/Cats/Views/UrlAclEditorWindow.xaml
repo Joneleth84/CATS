@@ -1,0 +1,126 @@
+<Window x:Class="Cats.Views.UrlAclEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}" Title="{StaticResource UrlEd.WindowTitle}"
+        Width="660" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <!-- Footer -->
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource AppBg}" BorderBrush="{DynamicResource Divider}"
+                BorderThickness="0,1,0,0" Padding="24,16">
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="{StaticResource Common.Cancel}" MinWidth="110" Margin="8,0,0,0" IsCancel="True" />
+                <Button DockPanel.Dock="Right" x:Name="SaveButton" Style="{StaticResource AccentButton}" Content="{StaticResource Common.Save}"
+                        MinWidth="110" IsDefault="True" Click="OnSave" />
+                <TextBlock x:Name="ErrorText" Foreground="{DynamicResource Danger}" FontSize="13" TextWrapping="Wrap"
+                           VerticalAlignment="Center" Margin="0,0,16,0" />
+            </DockPanel>
+        </Border>
+
+        <Border Background="{DynamicResource LayerBg}">
+            <StackPanel Margin="24,20,24,22">
+                <TextBlock x:Name="Heading" Style="{StaticResource DialogTitle}" />
+
+                <Border x:Name="NotElevatedHint" Margin="0,14,0,0" Padding="12,8" CornerRadius="6"
+                        Background="{DynamicResource WarnBg}" BorderBrush="{DynamicResource WarnBorder}" BorderThickness="1">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE72E;" Style="{StaticResource Icon}" Foreground="{DynamicResource Warn}" Margin="0,0,10,0" />
+                        <TextBlock TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center" Text="{StaticResource UrlEd.NotElevated}" />
+                    </DockPanel>
+                </Border>
+
+                <!-- URL -->
+                <Grid Margin="0,18,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="100" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{StaticResource UrlEd.Scheme}" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="SchemeBox" SelectionChanged="OnUrlPartChanged">
+                            <ComboBoxItem Content="http" />
+                            <ComboBoxItem Content="https" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{StaticResource UrlEd.Host}" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="HostBox" IsEditable="True" IsTextSearchEnabled="False" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="{StaticResource UrlEd.Port}" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="PortBox" MaxLength="5" TextChanged="OnUrlPartChanged" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" Text="{StaticResource UrlEd.HostHint}" />
+
+                <TextBlock Text="{StaticResource UrlEd.Path}" Style="{StaticResource FieldLabel}" Margin="0,14,0,5" />
+                <TextBox x:Name="PathBox" Tag="/" TextChanged="OnUrlPartChanged" />
+
+                <Border Margin="0,14,0,0" Padding="12,9" CornerRadius="6" Background="{DynamicResource CardBg}"
+                        BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE71B;" Style="{StaticResource Icon}" Foreground="{DynamicResource TextSecondary}" Margin="0,0,10,0" />
+                        <TextBlock x:Name="PreviewText" FontFamily="{StaticResource MonoFont}" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+
+                <!-- Permissions -->
+                <TextBlock Text="{StaticResource UrlEd.Permissions}" Style="{StaticResource SectionTitle}" />
+                <StackPanel x:Name="SimplePanel">
+                    <Border Style="{StaticResource Card}" Padding="12,4,6,6">
+                        <StackPanel>
+                            <Grid Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="100" />
+                                    <ColumnDefinition Width="40" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{StaticResource UrlEd.Account}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{StaticResource UrlEd.Listen}" Style="{StaticResource Caption}" VerticalAlignment="Center"
+                                           ToolTip="{StaticResource UrlEd.ListenTip}" />
+                                <TextBlock Grid.Column="2" Text="{StaticResource UrlEd.Delegate}" Style="{StaticResource Caption}" VerticalAlignment="Center"
+                                           ToolTip="{StaticResource UrlEd.DelegateTip}" />
+                            </Grid>
+                            <Border Height="1" Background="{DynamicResource Divider}" Margin="-12,0,-6,2" />
+                            <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="AceList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Height="36">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="100" />
+                                                    <ColumnDefinition Width="40" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Account}" ToolTip="{Binding Sid}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                                                <CheckBox Grid.Column="1" IsChecked="{Binding Listen, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <CheckBox Grid.Column="2" IsChecked="{Binding Delegate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <Button Grid.Column="3" Style="{StaticResource SubtleButton}" Tag="&#xE711;" Width="32" Padding="0"
+                                                        ToolTip="{StaticResource UrlEd.RemoveAccount}" Click="OnRemoveAce" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <TextBlock x:Name="NoAcesText" Style="{StaticResource Caption}" Margin="0,8" Text="{StaticResource UrlEd.NoAccounts}" />
+                        </StackPanel>
+                    </Border>
+                    <DockPanel Margin="0,10,0,0">
+                        <Button DockPanel.Dock="Right" Tag="&#xE710;" Content="{StaticResource Common.Add}" Margin="8,0,0,0" Click="OnAddAce" />
+                        <ComboBox x:Name="AccountBox" IsEditable="True" IsTextSearchEnabled="False" PreviewKeyDown="OnAccountKeyDown"
+                                  ToolTip="{StaticResource UrlEd.AccountTip}" />
+                    </DockPanel>
+                </StackPanel>
+
+                <CheckBox x:Name="ExpertCheck" Content="{StaticResource UrlEd.Expert}" Margin="0,12,0,4" Click="OnExpertToggled" />
+                <TextBox x:Name="SddlBox" FontFamily="{StaticResource MonoFont}" FontSize="12.5" TextWrapping="Wrap"
+                         VerticalContentAlignment="Top" Padding="9,7" MinHeight="54" MaxHeight="110" AcceptsReturn="False" />
+            </StackPanel>
+        </Border>
+    </DockPanel>
+</Window>

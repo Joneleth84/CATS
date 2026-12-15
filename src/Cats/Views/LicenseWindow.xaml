@@ -1,0 +1,24 @@
+<Window x:Class="Cats.Views.LicenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}" Title="{StaticResource License.Title}"
+        Width="760" Height="680" MinWidth="520" MinHeight="360" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource AppBg}" BorderBrush="{DynamicResource Divider}"
+                BorderThickness="0,1,0,0" Padding="24,16">
+            <Button HorizontalAlignment="Right" Style="{StaticResource AccentButton}" Content="{StaticResource Common.Close}"
+                    MinWidth="110" IsDefault="True" IsCancel="True" />
+        </Border>
+        <Border Background="{DynamicResource LayerBg}">
+            <DockPanel Margin="24,20,24,18">
+                <TextBlock DockPanel.Dock="Top" Text="GNU General Public License v3.0" Style="{StaticResource DialogTitle}" />
+                <TextBlock DockPanel.Dock="Top" Text="{StaticResource License.Hint}" Style="{StaticResource Caption}" FontSize="13" Margin="0,4,0,12" />
+                <TextBox x:Name="LicenseText" IsReadOnly="True" FontFamily="{StaticResource MonoFont}" FontSize="12.5"
+                         TextWrapping="NoWrap" VerticalContentAlignment="Top" Padding="10,8"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                         BorderBrush="{DynamicResource CardBorder}" Background="{DynamicResource CardBg}" />
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Window>

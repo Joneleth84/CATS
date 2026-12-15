@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="README.de.md" />
+    <File Path=".gitignore" />
+    <File Path="build-release.cmd" />
+  </Folder>
+  <Project Path="src/Cats/Cats.csproj" />
+</Solution>

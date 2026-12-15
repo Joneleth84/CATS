@@ -1,0 +1,214 @@
+﻿<UserControl x:Class="Cats.Views.InfoPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,22,32,24" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="{StaticResource Info.Title}" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,4,0,18" Text="{StaticResource Info.Subtitle}" />
+
+            <!-- Language -->
+            <Border Style="{StaticResource Card}" Padding="18,14">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xF2B7;" Style="{StaticResource Icon}" FontSize="22" Margin="0,0,16,0" />
+                    <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="190" VerticalAlignment="Center" Margin="16,0,0,0"
+                              SelectionChanged="OnLanguageChanged">
+                        <ComboBoxItem Content="Deutsch" Tag="de" />
+                        <ComboBoxItem Content="English" Tag="en" />
+                    </ComboBox>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock FontWeight="SemiBold">
+                            <Run Text="{StaticResource Info.Language}" />
+                            <Run Text=" · Language" x:Name="LanguageSuffix" Foreground="{DynamicResource TextSecondary}" FontWeight="Normal" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" Text="{StaticResource Info.LanguageHint}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Theme -->
+            <Border Style="{StaticResource Card}" Padding="18,14" Margin="0,12,0,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE790;" Style="{StaticResource Icon}" FontSize="22" Margin="0,0,16,0" />
+                    <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="190" VerticalAlignment="Center" Margin="16,0,0,0"
+                              SelectionChanged="OnThemeChanged">
+                        <ComboBoxItem Content="{StaticResource Theme.System}" Tag="System" />
+                        <ComboBoxItem Content="{StaticResource Theme.Light}" Tag="Light" />
+                        <ComboBoxItem Content="{StaticResource Theme.Dark}" Tag="Dark" />
+                    </ComboBox>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock FontWeight="SemiBold" Text="{StaticResource Info.Theme}" />
+                        <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" Text="{StaticResource Info.ThemeHint}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Current status -->
+            <Border Style="{StaticResource Card}" Padding="18,14" Margin="0,12,0,0">
+                <DockPanel>
+                    <TextBlock x:Name="StateIcon" DockPanel.Dock="Left" Text="&#xEA18;" Style="{StaticResource Icon}" FontSize="26" Margin="0,0,16,0" />
+                    <Button x:Name="ElevateButton" DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Tag="&#xEA18;"
+                            Content="{StaticResource Common.RestartAdmin}" VerticalAlignment="Center" Margin="16,0,0,0" Click="OnElevate" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="StateTitle" FontWeight="SemiBold" />
+                        <TextBlock x:Name="StateText" Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <TextBlock Text="{StaticResource Info.Rights}" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}" Padding="18,6">
+                <StackPanel>
+                    <Grid Margin="0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE7B3;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0" Foreground="{DynamicResource Ok}" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{StaticResource Info.Read.Title}" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" Text="{StaticResource Info.Read.Text}" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0" Foreground="{DynamicResource Warn}" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{StaticResource Info.Url.Title}" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" Text="{StaticResource Info.Url.Text}" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource Divider}" />
+                    <Grid Margin="0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xEB95;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0" Foreground="{DynamicResource Danger}" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{StaticResource Info.Ssl.Title}" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" Text="{StaticResource Info.Ssl.Text}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{StaticResource Info.Restart.Title}" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}" Padding="18,14">
+                <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="20" Text="{StaticResource Info.Restart.Text}" />
+            </Border>
+
+            <TextBlock Text="{StaticResource Info.Keys}" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}" Padding="18,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="170" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="13" />
+                            <Setter Property="Margin" Value="0,4" />
+                        </Style>
+                    </Grid.Resources>
+                    <StackPanel>
+                        <TextBlock Text="{StaticResource Keys.MultiSelect}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{StaticResource Keys.SelectAll}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{StaticResource Keys.Delete}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{StaticResource Keys.Edit}" Foreground="{DynamicResource TextSecondary}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{StaticResource Keys.MultiSelect.Text}" />
+                        <TextBlock Text="{StaticResource Keys.SelectAll.Text}" />
+                        <TextBlock Text="{StaticResource Keys.Delete.Text}" />
+                        <TextBlock Text="{StaticResource Keys.Edit.Text}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{StaticResource Keys.New}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{StaticResource Keys.Search}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{StaticResource Keys.Refresh}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{StaticResource Keys.Pages}" Foreground="{DynamicResource TextSecondary}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="{StaticResource Keys.New.Text}" />
+                        <TextBlock Text="{StaticResource Keys.Search.Text}" />
+                        <TextBlock Text="{StaticResource Keys.Refresh.Text}" />
+                        <TextBlock Text="{StaticResource Keys.Pages.Text}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============ About CATS (author, license) ============ -->
+            <TextBlock Text="{StaticResource About.Title}" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}" Padding="18,16">
+                <StackPanel>
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left" Width="56" Height="56" CornerRadius="13" Background="{DynamicResource TextPrimary}" Margin="0,0,16,0">
+                            <ContentControl Style="{StaticResource CatLogo}" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="CATS" FontWeight="Bold" FontSize="20" FontFamily="{StaticResource DisplayFont}" />
+                            <TextBlock Text="{StaticResource App.Tagline}" Style="{StaticResource Caption}" FontSize="13" />
+                            <TextBlock x:Name="VersionText" Style="{StaticResource Caption}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="13" />
+                                <Setter Property="Margin" Value="0,3" />
+                                <Setter Property="TextWrapping" Value="Wrap" />
+                            </Style>
+                            <Style TargetType="Hyperlink">
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+                            </Style>
+                        </Grid.Resources>
+                        <TextBlock Text="{StaticResource About.Author}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Grid.Column="1" Text="© 2026 Johannes Gritsch" />
+                        <TextBlock Grid.Row="1" Text="{StaticResource About.Email}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1">
+                            <Hyperlink NavigateUri="mailto:office@gritsch.dev" RequestNavigate="OnLink">office@gritsch.dev</Hyperlink>
+                        </TextBlock>
+                        <TextBlock Grid.Row="2" Text="{StaticResource About.License}" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1">
+                            <Hyperlink NavigateUri="https://www.gnu.org/licenses/gpl-3.0.html" RequestNavigate="OnLink">
+                                <Run Text="{StaticResource About.LicenseName}" />
+                            </Hyperlink>
+                        </TextBlock>
+                    </Grid>
+
+                    <Border Margin="0,14,0,0" Padding="14,10" CornerRadius="6" Background="{DynamicResource SubtleHover}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Text="&#xE8D7;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,12,0" />
+                            <TextBlock Text="{StaticResource About.Copyleft}" TextWrapping="Wrap" FontSize="13" />
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Text="{StaticResource About.Notice}" Style="{StaticResource Caption}" Margin="0,14,0,0" LineHeight="18" />
+                    <TextBlock Text="{StaticResource About.NoWarranty}" Style="{StaticResource Caption}" Margin="0,8,0,0" LineHeight="18" />
+                    <TextBlock Text="{StaticResource About.Origin}" Style="{StaticResource Caption}" Margin="0,8,0,0" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Tag="&#xE8A5;" Content="{StaticResource About.ShowLicense}" Click="OnShowLicense" />
+                        <Button Style="{StaticResource SubtleButton}" Tag="&#xE715;" Content="office@gritsch.dev" Margin="8,0,0,0" Click="OnMail" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

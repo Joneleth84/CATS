@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>CATS – Certificate &amp; ACL Tool for http.Sys</title>
+  <!-- Tile -->
+  <rect width="256" height="256" rx="56" fill="#111111"/>
+  <!-- Cat head; eyes and nose+mouth are cut-outs (evenodd), pupils filled again -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="
+    M128 216 C80 216 46 190 46 150 C46 128 52 110 62 96 L60 38 L106 70 C120 66 136 66 150 70 L196 38 L194 96
+    C204 110 210 128 210 150 C210 190 176 216 128 216 Z
+    M78 146 Q98 122 118 146 Q98 170 78 146 Z
+    M138 146 Q158 122 178 146 Q158 170 138 146 Z
+    M98 134 Q102 146 98 158 Q94 146 98 134 Z
+    M158 134 Q162 146 158 158 Q154 146 158 134 Z
+    M119 176 L137 176 L130.5 184 L130.5 189
+    Q139 197 147.5 188.5 L152 191
+    Q140 207 128 195.5
+    Q116 207 104 191 L108.5 188.5
+    Q117 197 125.5 189 L125.5 184 Z"/>
+  <!-- Big silly tongue -->
+  <path fill="#FF5C8A" d="
+    M112 198.6 Q120 203.2 128 195.5 Q136 203.2 144 198.6
+    C149 214 152 238 128 241 C104 238 107 214 112 198.6 Z"/>
+  <path d="M128 205 L128 226" stroke="#C2185B" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,167 @@
+<Window x:Class="Cats.Views.SslEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}" Title="{StaticResource SslEd.WindowTitle}"
+        Width="720" Height="820" MinWidth="620" MinHeight="420" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <!-- Footer -->
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource AppBg}" BorderBrush="{DynamicResource Divider}"
+                BorderThickness="0,1,0,0" Padding="24,16">
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="{StaticResource Common.Cancel}" MinWidth="110" Margin="8,0,0,0" IsCancel="True" />
+                <Button DockPanel.Dock="Right" x:Name="SaveButton" Style="{StaticResource AccentButton}" Content="{StaticResource Common.Save}"
+                        MinWidth="110" IsDefault="True" Click="OnSave" />
+                <TextBlock x:Name="ErrorText" Foreground="{DynamicResource Danger}" FontSize="13" TextWrapping="Wrap"
+                           VerticalAlignment="Center" Margin="0,0,16,0" />
+            </DockPanel>
+        </Border>
+
+        <Border Background="{DynamicResource LayerBg}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,20,24,24">
+                    <TextBlock x:Name="Heading" Style="{StaticResource DialogTitle}" />
+
+                    <Border x:Name="NotElevatedHint" Margin="0,14,0,0" Padding="12,8,8,8" CornerRadius="6"
+                            Background="{DynamicResource WarnBg}" BorderBrush="{DynamicResource WarnBorder}" BorderThickness="1">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Text="&#xE72E;" Style="{StaticResource Icon}" Foreground="{DynamicResource Warn}" Margin="0,0,10,0" />
+                            <Button DockPanel.Dock="Right" Tag="&#xEA18;" Content="{StaticResource Common.RestartAdmin}" FontSize="13" Margin="10,0,0,0" Click="OnElevate" />
+                            <TextBlock TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center" Text="{StaticResource SslEd.NotElevated}" />
+                        </DockPanel>
+                    </Border>
+
+                    <!-- ============ Endpoint ============ -->
+                    <TextBlock Text="{StaticResource SslEd.Endpoint}" Style="{StaticResource SectionTitle}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="230" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{StaticResource SslEd.Kind}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="KindBox" SelectionChanged="OnKindChanged">
+                                <ComboBoxItem Content="{StaticResource SslEd.Kind.Ip}" />
+                                <ComboBoxItem Content="{StaticResource SslEd.Kind.Sni}" />
+                                <ComboBoxItem Content="{StaticResource SslEd.Kind.Ccs}" />
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel x:Name="IpPanel" Grid.Column="2">
+                            <TextBlock Text="{StaticResource SslEd.Ip}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="IpBox" IsEditable="True" IsTextSearchEnabled="False" />
+                        </StackPanel>
+                        <StackPanel x:Name="HostPanel" Grid.Column="2">
+                            <TextBlock Text="{StaticResource SslEd.Host}" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="HostBox" Tag="www.contoso.com" TextChanged="OnFieldChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="{StaticResource UrlEd.Port}" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="PortBox" MaxLength="5" TextChanged="OnFieldChanged" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="KindHint" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+
+                    <!-- ============ Certificate ============ -->
+                    <StackPanel x:Name="CertPanel">
+                        <TextBlock Text="{StaticResource SslEd.Cert}" Style="{StaticResource SectionTitle}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{StaticResource SslEd.Thumb}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="ThumbprintBox" FontFamily="{StaticResource MonoFont}" FontSize="12.5"
+                                         Tag="{StaticResource SslEd.ThumbPh}" TextChanged="OnCertFieldChanged" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{StaticResource SslEd.Store}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="StoreBox" IsEditable="True" IsTextSearchEnabled="False" />
+                            </StackPanel>
+                            <Button Grid.Column="4" VerticalAlignment="Bottom" Tag="&#xEB95;" Content="{StaticResource SslEd.Pick}" Click="OnPickCertificate" />
+                        </Grid>
+                        <Border Margin="0,10,0,0" Padding="12,9,8,9" CornerRadius="6" Background="{DynamicResource CardBg}"
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
+                            <DockPanel>
+                                <TextBlock x:Name="CertIcon" DockPanel.Dock="Left" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,12,0" />
+                                <Button x:Name="CertViewButton" DockPanel.Dock="Right" Style="{StaticResource SubtleButton}" Content="{StaticResource Common.View}"
+                                        FontSize="13" Click="OnViewCertificate" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="CertTitle" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="CertDetail" Style="{StaticResource Caption}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ============ Application ============ -->
+                    <TextBlock Text="{StaticResource SslEd.AppId}" Style="{StaticResource SectionTitle}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Tag="&#xE72C;" Content="{StaticResource SslEd.NewGuid}" Margin="12,0,0,0" Click="OnNewGuid" />
+                        <TextBox x:Name="AppIdBox" FontFamily="{StaticResource MonoFont}" FontSize="12.5" TextChanged="OnFieldChanged" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" Text="{StaticResource SslEd.AppIdHint}" />
+
+                    <!-- ============ Client certificates ============ -->
+                    <TextBlock Text="{StaticResource SslEd.ClientCerts}" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource Card}" Padding="14,8,14,12">
+                        <StackPanel>
+                            <CheckBox x:Name="NegotiateCheck" Content="{StaticResource SslEd.Negotiate}" />
+                            <CheckBox x:Name="DsMapperCheck" Content="{StaticResource SslEd.DsMapper}" />
+                            <CheckBox x:Name="RevocationCheck" Content="{StaticResource SslEd.Revocation}" Click="OnRevocationToggled" />
+                            <StackPanel x:Name="RevocationPanel" Margin="29,0,0,0">
+                                <CheckBox x:Name="CachedOnlyCheck" Content="{StaticResource SslEd.CachedOnly}" />
+                                <CheckBox x:Name="FreshnessCheck" Content="{StaticResource SslEd.Freshness}" />
+                            </StackPanel>
+                            <CheckBox x:Name="UsageCheck" Content="{StaticResource SslEd.Usage}" />
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition />
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{StaticResource SslEd.FreshnessTime}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="FreshnessBox" MaxLength="10" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{StaticResource SslEd.Timeout}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="TimeoutBox" MaxLength="10" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2">
+                                    <TextBlock Text="{StaticResource SslEd.CtlId}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="CtlIdBox" Tag="{StaticResource Common.Optional}" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.Column="2">
+                                    <TextBlock Text="{StaticResource SslEd.CtlStore}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="CtlStoreBox" Tag="{StaticResource Common.Optional}" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ============ Protocols ============ -->
+                    <TextBlock Text="{StaticResource SslEd.Protocols}" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource Card}" Padding="14,8,14,10">
+                        <StackPanel>
+                            <UniformGrid x:Name="FlagsGrid" Columns="2" />
+                            <TextBlock x:Name="OtherFlagsText" Style="{StaticResource Caption}" Margin="0,6,0,0" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" Text="{StaticResource SslEd.ProtocolsHint}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+</Window>
